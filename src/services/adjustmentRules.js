@@ -1,0 +1,22 @@
+const RULES = [];
+function registerAdjustment(rule) {
+  if (!rule || !/^[A-Z0-9_-]+$/.test(rule.code) || !Number.isFinite(rule.factor) || rule.factor <= 0) {
+    throw new TypeError('Adjustment rule requires a valid code and positive factor');
+  }
+  if (RULES.some((item) => item.code === rule.code)) throw new Error(`Duplicate adjustment rule: ${rule.code}`);
+  RULES.push(Object.freeze({ ...rule }));
+}
+function applyAdjustments(policy, premium) {
+  const requested = new Set(Array.isArray(policy.adjustmentCodes) ? policy.adjustmentCodes : []);
+  let adjustedPremium = premium;
+  const applied = [];
+  for (const rule of RULES) {
+    if (requested.has(rule.code)) {
+      adjustedPremium = Math.round((adjustedPremium * rule.factor + Number.EPSILON) * 100) / 100;
+      applied.push({ code: rule.code, description: rule.description, factor: rule.factor });
+    }
+  }
+  return { adjustedPremium, applied };
+}
+function getAdjustmentRules() { return RULES.map(({ code, description, factor }) => ({ code, description, factor })); }
+module.exports = { registerAdjustment, applyAdjustments, getAdjustmentRules };

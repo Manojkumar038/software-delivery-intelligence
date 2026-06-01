@@ -1,0 +1,10 @@
+const express = require('express');
+const ratingRoutes = require('./routes/ratingRoutes');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+const app = express();
+app.use(express.json({ limit: '1mb' }));
+app.get('/health', (req, res) => res.json({ status: 'ok', service: 'policy-rating-engine' }));
+app.use('/api/v1', ratingRoutes);
+app.use(notFound);
+app.use(errorHandler);
+module.exports = app;

@@ -37,3 +37,10 @@ const config = require('../../src/config');
     assert.ok(Math.abs(result.finalPremium - 234.17) < 0.011);
     assert.ok(result.finalPremium >= 0);
   });
+
+  test('STORY-302 regression 006: HOME 48m HIGH quote', () => {
+    const result = calculatePremium({ policyId: 'CASE-006', policyType: 'HOME', coverageAmount: 2238, termMonths: 48, riskTier: 'HIGH', requestedDiscountPercent: 0, adjustmentCodes: [] }, config);
+    assert.ok(Math.abs(result.basePremium - 217.53) < 0.011);
+    assert.ok(Math.abs(result.finalPremium - 217.53) < 0.011);
+    assert.ok(result.finalPremium >= 0);
+  });

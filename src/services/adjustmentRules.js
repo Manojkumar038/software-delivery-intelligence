@@ -20,3 +20,5 @@ function applyAdjustments(policy, premium) {
 }
 function getAdjustmentRules() { return RULES.map(({ code, description, factor }) => ({ code, description, factor })); }
 module.exports = { registerAdjustment, applyAdjustments, getAdjustmentRules };
+
+registerAdjustment({ code: 'ADJ-002', description: 'Approved underwriting adjustment 02', factor: 0.99 });

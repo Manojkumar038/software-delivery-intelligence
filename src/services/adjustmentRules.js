@@ -22,3 +22,5 @@ function getAdjustmentRules() { return RULES.map(({ code, description, factor })
 module.exports = { registerAdjustment, applyAdjustments, getAdjustmentRules };
 
 registerAdjustment({ code: 'ADJ-002', description: 'Approved underwriting adjustment 02', factor: 0.99 });
+
+registerAdjustment({ code: 'ADJ-003', description: 'Approved underwriting adjustment 03', factor: 0.995 });

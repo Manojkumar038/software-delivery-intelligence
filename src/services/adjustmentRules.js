@@ -23,3 +23,5 @@ module.exports = { registerAdjustment, applyAdjustments, getAdjustmentRules };
 
 registerAdjustment({ code: 'ADJ-002', description: 'Approved underwriting adjustment 02', factor: 0.99 });
 
+
+registerAdjustment({ code: 'ADJ-004', description: 'Approved underwriting adjustment 04', factor: 1.005 });

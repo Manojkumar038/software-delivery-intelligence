@@ -215,16 +215,17 @@ const config = require('../../src/config');
     assert.ok(result.finalPremium >= 0);
   });
 
-  test('STORY-305 regression 033: AUTO 18m HIGH quote', () => {
-    const result = calculatePremium({ policyId: 'CASE-033', policyType: 'AUTO', coverageAmount: 6909, termMonths: 18, riskTier: 'HIGH', requestedDiscountPercent: 5, adjustmentCodes: ['ADJ-005'] }, config);
-    assert.ok(Math.abs(result.basePremium - 587.61) < 0.011);
-    assert.ok(Math.abs(result.finalPremium - 563.82) < 0.011);
-    assert.ok(result.finalPremium >= 0);
-  });
 
   test('STORY-306 regression 034: HOME 24m LOW quote', () => {
     const result = calculatePremium({ policyId: 'CASE-034', policyType: 'HOME', coverageAmount: 7082, termMonths: 24, riskTier: 'LOW', requestedDiscountPercent: 8, adjustmentCodes: [] }, config);
     assert.ok(Math.abs(result.basePremium - 216.71) < 0.011);
     assert.ok(Math.abs(result.finalPremium - 199.37) < 0.011);
+    assert.ok(result.finalPremium >= 0);
+  });
+
+  test('STORY-307 regression 035: LIFE 36m STANDARD quote', () => {
+    const result = calculatePremium({ policyId: 'CASE-035', policyType: 'LIFE', coverageAmount: 7255, termMonths: 36, riskTier: 'STANDARD', requestedDiscountPercent: 10, adjustmentCodes: [] }, config);
+    assert.ok(Math.abs(result.basePremium - 239.42) < 0.011);
+    assert.ok(Math.abs(result.finalPremium - 215.48) < 0.011);
     assert.ok(result.finalPremium >= 0);
   });

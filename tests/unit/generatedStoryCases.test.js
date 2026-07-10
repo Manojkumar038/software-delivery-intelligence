@@ -392,3 +392,10 @@ const config = require('../../src/config');
     assert.ok(Math.abs(result.finalPremium - 2138.59) < 0.011);
     assert.ok(result.finalPremium >= 0);
   });
+
+  test('STORY-309 regression 061: AUTO 6m LOW quote', () => {
+    const result = calculatePremium({ policyId: 'CASE-061', policyType: 'AUTO', coverageAmount: 11753, termMonths: 6, riskTier: 'LOW', requestedDiscountPercent: 0, adjustmentCodes: [] }, config);
+    assert.ok(Math.abs(result.basePremium - 209.79) < 0.011);
+    assert.ok(Math.abs(result.finalPremium - 209.79) < 0.011);
+    assert.ok(result.finalPremium >= 0);
+  });

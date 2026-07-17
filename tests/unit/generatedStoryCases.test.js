@@ -442,12 +442,6 @@ const config = require('../../src/config');
     assert.ok(result.finalPremium >= 0);
   });
 
-  test('STORY-316 regression 068: COMMERCIAL 12m STANDARD quote', () => {
-    const result = calculatePremium({ policyId: 'CASE-068', policyType: 'COMMERCIAL', coverageAmount: 12964, termMonths: 12, riskTier: 'STANDARD', requestedDiscountPercent: 5, adjustmentCodes: ['ADJ-012'] }, config);
-    assert.ok(Math.abs(result.basePremium - 466.70) < 0.011);
-    assert.ok(Math.abs(result.finalPremium - 444.69) < 0.011);
-    assert.ok(result.finalPremium >= 0);
-  });
 
   test('STORY-313 regression 069: AUTO 18m HIGH quote', () => {
     const result = calculatePremium({ policyId: 'CASE-069', policyType: 'AUTO', coverageAmount: 13137, termMonths: 18, riskTier: 'HIGH', requestedDiscountPercent: 5, adjustmentCodes: [] }, config);
@@ -460,5 +454,12 @@ const config = require('../../src/config');
     const result = calculatePremium({ policyId: 'CASE-070', policyType: 'HOME', coverageAmount: 13310, termMonths: 24, riskTier: 'LOW', requestedDiscountPercent: 10, adjustmentCodes: [] }, config);
     assert.ok(Math.abs(result.basePremium - 407.29) < 0.011);
     assert.ok(Math.abs(result.finalPremium - 366.56) < 0.011);
+    assert.ok(result.finalPremium >= 0);
+  });
+
+  test('STORY-315 regression 071: LIFE 36m STANDARD quote', () => {
+    const result = calculatePremium({ policyId: 'CASE-071', policyType: 'LIFE', coverageAmount: 13483, termMonths: 36, riskTier: 'STANDARD', requestedDiscountPercent: 0, adjustmentCodes: [] }, config);
+    assert.ok(Math.abs(result.basePremium - 444.94) < 0.011);
+    assert.ok(Math.abs(result.finalPremium - 444.94) < 0.011);
     assert.ok(result.finalPremium >= 0);
   });

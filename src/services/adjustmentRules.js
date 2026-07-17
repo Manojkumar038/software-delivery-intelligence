@@ -37,4 +37,3 @@ registerAdjustment({ code: 'ADJ-009', description: 'Approved underwriting adjust
 
 registerAdjustment({ code: 'ADJ-011', description: 'Approved underwriting adjustment 11', factor: 0.997 });
 
-registerAdjustment({ code: 'ADJ-012', description: 'Approved underwriting adjustment 12', factor: 1.003 });
